@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>潞城区交通旅游简介 - 首页</title>
+  <meta name="description" content="潞城区交通旅游简介：首页包含文旅融合交通图、旅游线路图、沿途村庄景点及特产、应急救援。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1>潞城区交通旅游简介</h1>
+      <p class="subtitle">风景蓝色主题 · 一目了然的出行指引</p>
+    </header>
+
+    <section class="grid" aria-label="主页功能">
+      <a class="card" href="traffic.html" aria-label="文旅融合交通图">
+        <div class="card-inner">
+          <div class="icon" aria-hidden="true">🗺️</div>
+          <h2>文旅融合交通图</h2>
+          <p>城市文旅与公交枢纽一图呈现</p>
+        </div>
+      </a>
+
+      <a class="card" href="routes.html" aria-label="旅游线路图">
+        <div class="card-inner">
+          <div class="icon" aria-hidden="true">🚌</div>
+          <h2>旅游线路图</h2>
+          <p>热门线路与换乘要点</p>
+        </div>
+      </a>
+
+      <a class="card" href="along.html" aria-label="沿途村庄、景点及特产">
+        <div class="card-inner">
+          <div class="icon" aria-hidden="true">🏞️</div>
+          <h2>沿途村庄、景点及特产</h2>
+          <p>根据资料完善沿线看点与特产</p>
+        </div>
+      </a>
+
+      <a class="card" href="#" id="emergencyCard" aria-label="应急救援">
+        <div class="card-inner">
+          <div class="icon" aria-hidden="true">🚑</div>
+          <h2>应急救援</h2>
+          <p class="hotline">联系电话：<strong>122</strong> 或 <strong>03556762361</strong></p>
+        </div>
+      </a>
+    </section>
+
+    <div class="slogan" aria-hidden="true">山水潞城 商周古邑</div>
+  </main>
+
+  <!-- Emergency bottom sheet -->
+  <div class="sheet" id="phoneSheet" aria-hidden="true">
+    <div class="sheet-backdrop" id="sheetBackdrop"></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-title" id="sheetTitle">拨打电话</div>
+      <div class="sheet-actions">
+        <a class="sheet-call" href="tel:122">122</a>
+        <a class="sheet-call" href="tel:03556762361">03556762361</a>
+      </div>
+      <button class="sheet-cancel" id="sheetCancel" type="button">取消</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var card = document.getElementById('emergencyCard');
+      var sheet = document.getElementById('phoneSheet');
+      var backdrop = document.getElementById('sheetBackdrop');
+      var cancelBtn = document.getElementById('sheetCancel');
+
+      function openSheet() {
+        sheet.classList.add('open');
+        sheet.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeSheet() {
+        sheet.classList.remove('open');
+        sheet.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      card && card.addEventListener('click', function(e) {
+        e.preventDefault();
+        openSheet();
+      });
+
+      backdrop && backdrop.addEventListener('click', closeSheet);
+      cancelBtn && cancelBtn.addEventListener('click', closeSheet);
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeSheet();
+      });
+    })();
+  </script>
+</body>
+</html>
+
+
